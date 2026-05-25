@@ -17,6 +17,10 @@
     <dependencies>
         <dependency>
             <groupId>com.aiagent</groupId>
+            <artifactId>ai-agent-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.aiagent</groupId>
             <artifactId>ai-agent-runtime</artifactId>
         </dependency>
         <dependency>
@@ -51,6 +55,14 @@
                 <version>${spring-boot.version}</version>
                 <configuration>
                     <mainClass>com.aiagent.examples.AgentApplication</mainClass>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <configuration>
+                    <mainClass>com.aiagent.examples.ecommerce.EcommerceAgentExample</mainClass>
                 </configuration>
             </plugin>
         </plugins>

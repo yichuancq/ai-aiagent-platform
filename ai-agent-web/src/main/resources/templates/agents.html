@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Agent Platform - Agents</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f4f7f9; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 16px 32px; }
+        .header h1 { font-size: 20px; }
+        .nav { display: flex; gap: 8px; margin-top: 12px; }
+        .nav a { color: white; text-decoration: none; padding: 6px 14px; border-radius: 8px; background: rgba(255,255,255,0.1); font-size: 14px; }
+        .nav a:hover { background: rgba(255,255,255,0.2); }
+        .nav a.active { background: white; color: #667eea; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+        .panel { background: white; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); overflow: hidden; }
+        .panel-header { padding: 20px 24px; border-bottom: 1px solid #eee; background: #fafafa; display: flex; justify-content: space-between; align-items: center; }
+        .panel-header h2 { font-size: 18px; color: #1a1a2e; }
+        .panel-content { padding: 24px; }
+        .btn { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 10px 20px; border-radius: 10px; font-size: 14px; cursor: pointer; transition: transform 0.2s; }
+        .btn:hover { transform: translateY(-2px); }
+        .agent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .agent-card { background: white; border: 1px solid #eee; border-radius: 12px; padding: 20px; transition: all 0.2s; }
+        .agent-card:hover { border-color: #667eea; box-shadow: 0 4px 16px rgba(102, 126, 234, 0.15); }
+        .agent-card h3 { font-size: 18px; color: #1a1a2e; margin-bottom: 8px; }
+        .agent-card p { color: #888; font-size: 13px; margin-bottom: 16px; }
+        .agent-actions { display: flex; gap: 10px; }
+        .agent-actions a { flex: 1; text-align: center; padding: 8px; border-radius: 8px; text-decoration: none; font-size: 13px; }
+        .agent-actions .chat-btn { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .agent-actions .logs-btn { background: #f0f0f0; color: #333; }
+        .empty { text-align: center; padding: 60px 20px; color: #888; }
+        .empty h3 { color: #1a1a2e; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 AI Agent Platform</h1>
+        <div class="nav">
+            <a href="/agent/dashboard">Dashboard</a>
+            <a href="/agent/chat">Chat</a>
+            <a href="/agent/logs">Logs</a>
+            <a href="/agent/decisions">Decisions</a>
+            <a href="/agent/agents" class="active">Agents</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="panel">
+            <div class="panel-header">
+                <h2>👥 Agent Management</h2>
+                <button class="btn" onclick="createAgent()">Create Agent</button>
+            </div>
+            <div class="panel-content">
+                <div th:if="${agents == null or agents.isEmpty()}" class="empty">
+                    <h3>No agents yet</h3>
+                    <p>Click "Create Agent" to get started!</p>
+                </div>
+                <div class="agent-grid" th:if="${agents != null and !agents.isEmpty()}">
+                    <div class="agent-card" th:each="agentId : ${agents}">
+                        <h3 th:text="'Agent: ' + ${#strings.abbreviate(agentId, 20)}">Agent-123</h3>
+                        <p>Ready for interaction</p>
+                        <div class="agent-actions">
+                            <a class="chat-btn" th:href="@{/agent/chat}">Chat</a>
+                            <a class="logs-btn" th:href="@{/agent/logs(agentId=${agentId})}">Logs</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function createAgent() {
+            const agentName = prompt('Enter agent name:', 'My Agent');
+            if (!agentName) return;
+
+            try {
+                const response = await fetch('/agent/api/agent/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ agentName: agentName })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    alert('Agent created! ID: ' + data.agentId);
+                    window.location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (e) {
+                alert('Error creating agent: ' + e.message);
+            }
+        }
+    </script>
+</body>
+</html>

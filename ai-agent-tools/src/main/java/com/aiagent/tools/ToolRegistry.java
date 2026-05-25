@@ -3,7 +3,9 @@ package com.aiagent.tools;
 import com.aiagent.core.message.ToolDefinition;
 import com.aiagent.core.tool.Tool;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class ToolRegistry {

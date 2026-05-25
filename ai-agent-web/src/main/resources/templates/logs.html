@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Agent Platform - Logs</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f4f7f9; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 16px 32px; }
+        .header h1 { font-size: 20px; }
+        .nav { display: flex; gap: 8px; margin-top: 12px; }
+        .nav a { color: white; text-decoration: none; padding: 6px 14px; border-radius: 8px; background: rgba(255,255,255,0.1); font-size: 14px; }
+        .nav a:hover { background: rgba(255,255,255,0.2); }
+        .nav a.active { background: white; color: #667eea; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+        .panel { background: white; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); overflow: hidden; }
+        .panel-header { padding: 20px 24px; border-bottom: 1px solid #eee; background: #fafafa; }
+        .panel-header h2 { font-size: 18px; color: #1a1a2e; }
+        .panel-content { padding: 24px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #f8f9fa; font-weight: 600; color: #555; font-size: 13px; text-transform: uppercase; }
+        td { font-size: 14px; color: #333; }
+        .success { color: #10b981; font-weight: 600; }
+        .error { color: #ef4444; font-weight: 600; }
+        .empty { text-align: center; padding: 40px; color: #888; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 AI Agent Platform</h1>
+        <div class="nav">
+            <a href="/agent/dashboard">Dashboard</a>
+            <a href="/agent/chat">Chat</a>
+            <a href="/agent/logs" class="active">Logs</a>
+            <a href="/agent/decisions">Decisions</a>
+            <a href="/agent/agents">Agents</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="panel">
+            <div class="panel-header">
+                <h2>📜 Agent Execution Logs</h2>
+            </div>
+            <div class="panel-content">
+                <div th:if="${logs == null or logs.isEmpty()}" class="empty">
+                    No logs available yet. Start chatting to see logs here!
+                </div>
+                <table th:if="${logs != null and !logs.isEmpty()}">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Session</th>
+                            <th>Query</th>
+                            <th>Answer</th>
+                            <th>Status</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="log : ${logs}">
+                            <td th:text="${#temporals.format(log.createdTime, 'yyyy-MM-dd HH:mm:ss')}">2024-01-01</td>
+                            <td th:text="${log.sessionId}">session-123</td>
+                            <td th:text="${#strings.abbreviate(log.userQuery, 50)}">Hello...</td>
+                            <td th:text="${#strings.abbreviate(log.finalAnswer, 50)}">Hi...</td>
+                            <td th:text="${log.success} ? '✅ Success' : '❌ Error'" 
+                                th:class="${log.success} ? 'success' : 'error'">Success</td>
+                            <td th:text="${log.durationMs} + 'ms'">100ms</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

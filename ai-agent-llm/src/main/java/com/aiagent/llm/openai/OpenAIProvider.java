@@ -1,7 +1,10 @@
 package com.aiagent.llm.openai;
 
 import com.aiagent.core.llm.LLMProvider;
-import com.aiagent.core.message.*;
+import com.aiagent.core.message.ChatRequest;
+import com.aiagent.core.message.ChatResponse;
+import com.aiagent.core.message.Message;
+import com.aiagent.core.message.ToolDefinition;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.Builder;
 import lombok.Data;

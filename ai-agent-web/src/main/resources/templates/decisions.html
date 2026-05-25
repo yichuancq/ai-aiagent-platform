@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Agent Platform - Decisions</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f4f7f9; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 16px 32px; }
+        .header h1 { font-size: 20px; }
+        .nav { display: flex; gap: 8px; margin-top: 12px; }
+        .nav a { color: white; text-decoration: none; padding: 6px 14px; border-radius: 8px; background: rgba(255,255,255,0.1); font-size: 14px; }
+        .nav a:hover { background: rgba(255,255,255,0.2); }
+        .nav a.active { background: white; color: #667eea; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+        .panel { background: white; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); overflow: hidden; }
+        .panel-header { padding: 20px 24px; border-bottom: 1px solid #eee; background: #fafafa; }
+        .panel-header h2 { font-size: 18px; color: #1a1a2e; }
+        .panel-content { padding: 24px; }
+        .step-list { list-style: none; }
+        .step-item { display: flex; gap: 16px; padding: 16px; border-bottom: 1px solid #eee; }
+        .step-item:last-child { border-bottom: none; }
+        .step-index { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+        .step-content { flex: 1; }
+        .step-title { font-weight: 600; color: #1a1a2e; margin-bottom: 6px; display: flex; gap: 10px; align-items: center; }
+        .step-status { padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+        .step-status.info { background: #dbeafe; color: #1d4ed8; }
+        .step-status.success { background: #dcfce7; color: #16a34a; }
+        .step-status.error { background: #fee2e2; color: #dc2626; }
+        .step-reasoning { color: #555; font-size: 14px; line-height: 1.6; }
+        .step-meta { color: #888; font-size: 13px; margin-top: 8px; }
+        .empty { text-align: center; padding: 40px; color: #888; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 AI Agent Platform</h1>
+        <div class="nav">
+            <a href="/agent/dashboard">Dashboard</a>
+            <a href="/agent/chat">Chat</a>
+            <a href="/agent/logs">Logs</a>
+            <a href="/agent/decisions" class="active">Decisions</a>
+            <a href="/agent/agents">Agents</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="panel">
+            <div class="panel-header">
+                <h2>🧠 Agent Decision Steps</h2>
+            </div>
+            <div class="panel-content">
+                <div th:if="${decisions == null or decisions.isEmpty()}" class="empty">
+                    No decision logs available yet. Start chatting to see decision steps!
+                </div>
+                <ul class="step-list" th:if="${decisions != null and !decisions.isEmpty()}">
+                    <li class="step-item" th:each="step, iterStat : ${decisions}">
+                        <div class="step-index" th:text="${iterStat.count}">1</div>
+                        <div class="step-content">
+                            <div class="step-title">
+                                <span th:text="${step.step}">THINKING</span>
+                                <span class="step-status" 
+                                      th:text="${step.status}"
+                                      th:class="'step-status ' + ${step.status.toLowerCase()}">INFO</span>
+                            </div>
+                            <div class="step-reasoning" th:text="${step.reasoning}">Analyzing user input...</div>
+                            <div class="step-meta">
+                                <span th:if="${step.toolName}" th:text="'Tool: ' + ${step.toolName}"></span>
+                                <span th:if="${step.durationMs}" th:text="' | Duration: ' + ${step.durationMs} + 'ms'"></span>
+                                <span th:text="' | ' + ${#temporals.format(step.createdTime, 'HH:mm:ss')}"></span>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
